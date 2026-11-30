@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warranty &amp; Care Plan Registration | JackNat Smart Living</title>
+  <meta name="description" content="Sign in to review your JackNat Smart Living home record, acknowledge the one-year workmanship warranty, and accept or decline the Care Plan.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">
+        <img class="logo-icon" src="/images/logo-mark-gold.png" alt="" width="40" height="40">
+        <span class="logo-text">
+          <span class="logo-mark">Jack<span>Nat</span></span>
+          <span class="logo-sub">Consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/enterprise.html">Enterprise</a></li>
+          <li><a href="/connected-home.html">Connected Home</a></li>
+          <li><a href="/connected-home-products.html">Products</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a class="nav-cta" href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <img class="sl-logo warranty-hero-logo" src="/images/logo-smart-living-gold.png" alt="JackNat Smart Living">
+        <span class="eyebrow" style="color:var(--gold-400)">For homeowners</span>
+        <h1>Warranty &amp; Care Plan registration</h1>
+        <p class="lede">Sign in with the codes from your JackNat Smart Living handoff packet to review your home’s record, acknowledge the one-year workmanship warranty, and accept or decline the Care Plan.</p>
+        <p class="warranty-hero-contact">Questions? <a href="mailto:smart.living@jacknat.com">smart.living@jacknat.com</a> or <a href="tel:+16577479755">+1 (657) 747-9755</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container warranty-wrap">
+        <div id="signin-panel" class="warranty-panel warranty-signin">
+          <h2 class="mt-0">Sign in</h2>
+          <p>Enter your home code and the access code JackNat provided. If you were sent a registration link, these fields may already be filled in.</p>
+          <div class="form-error" id="signin-error" hidden role="alert"></div>
+          <p class="form-hint" id="signin-pending" hidden>Looking up your home…</p>
+          <form id="warranty-signin" action="#" method="get">
+            <div class="form-row">
+              <label for="signin-home-code">Home code</label>
+              <input type="text" id="signin-home-code" name="home_code_lookup" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KEY-OJ-10" required>
+            </div>
+            <div class="form-row">
+              <label for="signin-access-code">Access code</label>
+              <input type="text" id="signin-access-code" name="access_code_lookup" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+            </div>
+            <button class="btn btn-primary" type="submit">View my home record</button>
+            <p class="form-hint">The home code looks like Builder-Community-Lot, for example KEY-OJ-10. The access code is a separate code from your handoff materials or registration link.</p>
+          </form>
+        </div>
+
+        <div id="record-panel" class="is-hidden" hidden>
+          <div id="demo-banner" class="demo-banner is-hidden" hidden>
+            This is a demonstration home with made-up sample data. It is for preview only.
+          </div>
+
+          <div class="warranty-panel">
+            <h2 class="mt-0" id="record-heading" tabindex="-1">Your home record</h2>
+            <p>This is the record JackNat has on file for your home. If something looks wrong, contact us at <a href="mailto:smart.living@jacknat.com">smart.living@jacknat.com</a> or <a href="tel:+16577479755">+1 (657) 747-9755</a> before you continue.</p>
+            <p>JackNat already keeps the installed hardware record, so you do not need to enter serial numbers or MAC addresses.</p>
+
+            <dl class="record-grid">
+              <div class="record-item">
+                <dt class="label">Home code</dt>
+                <dd class="value" id="display-home-code"></dd>
+              </div>
+              <div class="record-item">
+                <dt class="label">Service address</dt>
+                <dd class="value" id="display-address"></dd>
+              </div>
+              <div class="record-item">
+                <dt class="label">Buyer name(s)</dt>
+                <dd class="value" id="display-buyer-names"></dd>
+              </div>
+              <div class="record-item">
+                <dt class="label">Email</dt>
+                <dd class="value" id="display-email"></dd>
+              </div>
+              <div class="record-item">
+                <dt class="label">Phone</dt>
+                <dd class="value" id="display-phone"></dd>
+              </div>
+            </dl>
+
+            <h3>Covered equipment</h3>
+            <div class="equipment-wrap">
+              <table class="equipment-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Manufacturer</th>
+                    <th scope="col">Model</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Install date</th>
+                    <th scope="col">Serial</th>
+                  </tr>
+                </thead>
+                <tbody id="equipment-body"></tbody>
+              </table>
+            </div>
+            <p class="form-hint is-hidden" id="equipment-empty" hidden>No equipment is listed on this record. If that looks wrong, please contact us before continuing.</p>
+            <p class="form-hint mb-0"><button type="button" class="reset-home" id="reset-home">Use a different home code</button></p>
+          </div>
+
+          <div class="warranty-panel">
+            <h2 class="mt-0">Warranty and Care Plan</h2>
+            <div class="legal-review-note" role="note">
+              <p>This is a short summary only. It is pending legal review, and the full Care Plan, Service Level Agreement, and Limited Installation Warranty govern.</p>
+            </div>
+
+            <div class="summary-block">
+              <h3>One-year workmanship warranty</h3>
+              <p>JackNat warrants that installation labor it performed will be free from material defects in workmanship for twelve months from substantial completion. JackNat’s obligation is limited to correcting or reperforming covered workmanship at the original installation site. Examples may include JackNat-caused termination defects, improper mounting, loose JackNat-installed connections, and programming errors that existed at acceptance.</p>
+              <p>Equipment is covered only by the manufacturer’s written warranty, if any. JackNat may assist with warranty claims for equipment it sold, but the manufacturer determines eligibility and remedy.</p>
+              <p>This warranty is separate from the Care Plan. It applies whether you accept or decline the Care Plan.</p>
+
+              <h3>Care Plan</h3>
+              <p>The JackNat Care Plan is a managed support service for qualifying systems JackNat sold and installed and designated as managed.</p>
+              <ul>
+                <li>The annual rate is $512. The first twelve months are included.</li>
+                <li>During the included year, JackNat reviews reachable managed devices each month, reviews and applies appropriate supported updates, and provides remote troubleshooting and diagnostics, along with a response to reported service issues.</li>
+                <li>The Care Plan is not alarm monitoring and is not central-station, life-safety, fire-alarm, medical-alert, or emergency-response monitoring.</li>
+              </ul>
+              <p>After the included year, continued coverage requires a separate renewal. There is no automatic renewal under the current agreement. Remote access, when used, is only to provide the contracted support. Full terms are in the agreement provided with your project documents.</p>
+            </div>
+
+            <form
+              id="warranty-registration-form"
+              class="warranty-form"
+              name="warranty-registration"
+              method="POST"
+              action="/warranty/thanks/"
+              data-netlify="true"
+              netlify
+              netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="warranty-registration">
+              <input type="hidden" name="subject" value="Warranty and Care Plan registration (%{formName}, %{submissionId})">
+              <p class="form-honeypot" aria-hidden="true">
+                <label>Leave this field blank <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+              <input type="hidden" id="field-home-code" name="home_code" value="">
+              <input type="hidden" id="field-address" name="service_address" value="">
+              <input type="hidden" id="field-buyer-names" name="buyer_names" value="">
+
+              <div class="form-row">
+                <label class="ack-option" for="warranty-ack">
+                  <input type="checkbox" id="warranty-ack" name="warranty_acknowledgement" value="Acknowledged" required>
+                  <span>I acknowledge JackNat’s one-year limited workmanship warranty, as summarized above. I understand it is separate from the Care Plan and applies whether I accept or decline the Care Plan.</span>
+                </label>
+              </div>
+
+              <fieldset class="form-row" style="border:0;padding:0;margin:0 0 1.15rem">
+                <legend class="form-label">Care Plan election</legend>
+                <div class="choice-grid">
+                  <label class="choice-option" for="care-accept">
+                    <input type="radio" id="care-accept" name="care_plan" value="Accept" required>
+                    <span>
+                      <span class="choice-title">Accept</span>
+                      <span class="choice-copy">First year included. $512 per year thereafter, subject to the full agreement.</span>
+                    </span>
+                  </label>
+                  <label class="choice-option" for="care-decline">
+                    <input type="radio" id="care-decline" name="care_plan" value="Decline" required>
+                    <span>
+                      <span class="choice-title">Decline</span>
+                      <span class="choice-copy">The workmanship warranty still applies. Ongoing managed support is not included.</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-row">
+                <label for="typed-name">Typed full name (acknowledgement)</label>
+                <input type="text" id="typed-name" name="typed_name" autocomplete="name" required>
+              </div>
+              <div class="form-row">
+                <label for="ack-date">Date</label>
+                <input type="date" id="ack-date" name="acknowledgement_date" required>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Submit registration</button>
+              <p class="form-hint">Questions before you submit? Email <a href="mailto:smart.living@jacknat.com">smart.living@jacknat.com</a> or call <a href="tel:+16577479755">+1 (657) 747-9755</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-mark">Jack<span style="color:var(--gold-400)">Nat</span></div>
+          <p>Enterprise systems. Connected homes. Integrated technology.</p>
+        </div>
+        <div>
+          <h3>What we do</h3>
+          <ul>
+            <li><a href="/enterprise.html">Enterprise ERP</a></li>
+            <li><a href="/connected-home.html">Connected Home</a></li>
+            <li><a href="/connected-home-products.html">Smart Living Products</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/smart-living/">Smart Living</a></li>
+            <li><a href="/builder-partners/">Builder Partners</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+16577479755">+1 (657) 747-9755</a></li>
+            <li>4606 Chelsea Meadow Ct<br>La Grange, KY 40031</li>
+            <li>Mon–Fri 9:00 am – 5:00 pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 JackNat Consulting, LLC. All rights reserved.</p>
+        <p>Smart living: <a href="mailto:smart.living@jacknat.com">smart.living@jacknat.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/ads-config.js"></script>
+  <script src="/js/campaign.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/warranty.js"></script>
+</body>
+</html>
