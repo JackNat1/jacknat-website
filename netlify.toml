@@ -34,3 +34,14 @@
   for = "/builder-partners/thank-you/index.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Warranty registration stays out of search indexing (preview and, later, production).
+[[headers]]
+  for = "/warranty"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/warranty/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

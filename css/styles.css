@@ -746,3 +746,112 @@ li { margin-bottom: 0.35rem; }
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 .callout p:last-child { margin-bottom: 0; }
+
+/* Warranty & Care Plan registration */
+.warranty-hero-logo {
+  width: min(220px, 64vw); margin: 0 0 1.15rem;
+}
+.warranty-hero-contact {
+  margin: 1.15rem 0 0;
+  color: var(--slate-300);
+  font-size: 0.98rem;
+}
+.warranty-hero-contact a { color: var(--gold-400); }
+.warranty-wrap { max-width: 52rem; }
+.warranty-panel {
+  background: var(--off-white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.warranty-signin { max-width: 32rem; }
+.record-grid {
+  display: grid; gap: 1rem 1.75rem;
+  grid-template-columns: 1fr;
+  margin: 0 0 1.5rem;
+}
+@media (min-width: 720px) {
+  .record-grid { grid-template-columns: 1fr 1fr; }
+}
+.record-item { margin: 0; }
+.record-item .label {
+  display: block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-500);
+  margin-bottom: 0.2rem;
+}
+.record-item .value {
+  font-weight: 600; color: var(--navy-800); margin: 0;
+  overflow-wrap: anywhere;
+}
+.record-item .value.is-empty {
+  font-weight: 500; color: var(--slate-500);
+}
+.demo-banner {
+  background: #fef9c3; border: 1px solid #fde047; color: #713f12;
+  border-radius: var(--radius); padding: 0.7rem 0.95rem;
+  font-size: 0.9rem; margin: 0 0 1.25rem;
+}
+.legal-review-note {
+  background: #fef9c3; border: 1px solid #fde047; color: #713f12;
+  border-radius: var(--radius); padding: 0.85rem 1rem;
+  font-size: 0.92rem; margin: 0 0 1.35rem;
+}
+.legal-review-note p:last-child { margin-bottom: 0; }
+.summary-block h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+.summary-block h3:first-child { margin-top: 0; }
+.summary-block p, .summary-block li { color: var(--slate-600); }
+.equipment-wrap { overflow-x: auto; margin: 0 0 0.75rem; }
+.equipment-table {
+  width: 100%; border-collapse: collapse; font-size: 0.92rem;
+  min-width: 36rem;
+}
+.equipment-table th, .equipment-table td {
+  text-align: left; vertical-align: top;
+  padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--slate-200);
+}
+.equipment-table th {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--slate-500);
+  background: var(--slate-100);
+}
+.equipment-table td { color: var(--navy-800); }
+.equipment-table .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.choice-grid {
+  display: grid; gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .choice-grid { grid-template-columns: 1fr 1fr; }
+}
+.choice-option, .ack-option {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  margin: 0;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  background: var(--white);
+  font-weight: 500;
+  cursor: pointer;
+}
+.choice-option:has(input:checked),
+.ack-option:has(input:checked) {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 1px var(--gold-500);
+  background: rgba(200, 160, 80, 0.08);
+}
+.choice-option input, .ack-option input {
+  width: auto; margin-top: 0.25rem; flex-shrink: 0;
+}
+.choice-option .choice-title { display: block; font-weight: 700; color: var(--navy-950); }
+.choice-option .choice-copy { display: block; font-weight: 400; color: var(--slate-600); font-size: 0.92rem; margin-top: 0.2rem; }
+.ack-option { font-weight: 500; line-height: 1.55; }
+.warranty-form .form-row input[readonly] { background: var(--slate-100); }
+.is-hidden { display: none !important; }
+.sign-in-status[hidden], .form-error[hidden] { display: none !important; }
+.reset-home {
+  background: none; border: 0; padding: 0; font: inherit;
+  color: var(--gold-700); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.reset-home:hover { color: var(--gold-600); }
