@@ -817,6 +817,35 @@ li { margin-bottom: 0.35rem; }
 }
 .equipment-table td { color: var(--navy-800); }
 .equipment-table .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.equipment-table .nowrap { white-space: nowrap; }
+@media (max-width: 719px) {
+  .equipment-table { min-width: 0; }
+  .equipment-table thead { display: none; }
+  .equipment-table tr {
+    display: block;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.85rem;
+    margin-bottom: 0.75rem;
+    background: var(--white);
+  }
+  .equipment-table td {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.75rem;
+    border: 0;
+    padding: 0.28rem 0;
+  }
+  .equipment-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--slate-500);
+    padding-top: 0.15rem;
+  }
+  .equipment-table .nowrap { white-space: normal; }
+}
+#record-heading:focus { outline: none; }
+.warranty-hero-contact a[href^="tel:"] { white-space: nowrap; }
 .choice-grid {
   display: grid; gap: 0.75rem;
   grid-template-columns: 1fr;

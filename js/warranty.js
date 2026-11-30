@@ -103,9 +103,19 @@
     if (equipmentEmpty) setHidden(equipmentEmpty, list.length > 0);
     list.forEach(function (device) {
       var row = document.createElement("tr");
+      var labels = {
+        type: "Type",
+        manufacturer: "Manufacturer",
+        model: "Model",
+        location: "Location",
+        install_date: "Install date",
+        serial: "Serial"
+      };
       ["type", "manufacturer", "model", "location", "install_date", "serial"].forEach(function (key) {
         var cell = document.createElement("td");
-        if (key === "serial") cell.className = "mono";
+        cell.setAttribute("data-label", labels[key]);
+        if (key === "serial") cell.className = "mono nowrap";
+        if (key === "install_date") cell.className = "nowrap";
         cell.textContent = textOrEmpty(device && device[key]) || "—";
         row.appendChild(cell);
       });
@@ -134,8 +144,9 @@
     setHidden(signinPanel, true);
     setHidden(recordPanel, false);
     if (dateInput && !dateInput.value) dateInput.value = todayISO();
-    var heading = document.getElementById("record-heading");
-    if (heading && heading.focus) heading.focus();
+    if (recordPanel && recordPanel.scrollIntoView) {
+      recordPanel.scrollIntoView({ block: "start" });
+    }
   }
 
   function resetToSignin() {
