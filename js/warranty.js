@@ -144,9 +144,6 @@
     setHidden(signinPanel, true);
     setHidden(recordPanel, false);
     if (dateInput && !dateInput.value) dateInput.value = todayISO();
-    if (recordPanel && recordPanel.scrollIntoView) {
-      recordPanel.scrollIntoView({ block: "start" });
-    }
   }
 
   function resetToSignin() {
