@@ -34,3 +34,16 @@
   for = "/builder-partners/thank-you/index.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Old Smart Living URL printed on business cards and Homearama QR codes.
+[[redirects]]
+  from = "/residential-solutions"
+  to = "/smart-living/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/residential-solutions/*"
+  to = "/smart-living/"
+  status = 301
+  force = true
