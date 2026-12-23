@@ -35,6 +35,16 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Warranty registration stays out of search indexing (preview and, later, production).
+[[headers]]
+  for = "/warranty"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/warranty/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 # Old Smart Living URL printed on business cards and Homearama QR codes.
 [[redirects]]
   from = "/residential-solutions"
